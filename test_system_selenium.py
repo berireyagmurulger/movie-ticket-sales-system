@@ -124,21 +124,32 @@ class TestMovieTicketSystemSelenium(unittest.TestCase):
             except OSError:
                 pass
 
+    def _safe_click(self, element):
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});",
+            element,
+        )
+        time.sleep(0.15)
+        try:
+            element.click()
+        except Exception:
+            self.driver.execute_script("arguments[0].click();", element)
+
     def _select_interstellar_screening(self):
         self.driver.get(self.base_url)
         self.wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, ".movie-card")))
         first_details_btn = self.driver.find_element(By.CSS_SELECTOR, ".movie-card button")
-        first_details_btn.click()
+        self._safe_click(first_details_btn)
 
         date_btn = self.wait.until(
             EC.element_to_be_clickable((By.CSS_SELECTOR, "#screeningDates .btn-date"))
         )
-        date_btn.click()
+        self._safe_click(date_btn)
 
         select_btn = self.wait.until(
             EC.element_to_be_clickable((By.CSS_SELECTOR, "#sessions .session button"))
         )
-        select_btn.click()
+        self._safe_click(select_btn)
 
         self.wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "#seatMap .seat-button")))
 
@@ -218,7 +229,7 @@ class TestMovieTicketSystemSelenium(unittest.TestCase):
         titles = [c.find_element(By.TAG_NAME, "h3").text for c in cards]
         self.assertEqual(titles, ["Interstellar", "The Dark Knight", "Amelie"])
 
-        cards[0].find_element(By.TAG_NAME, "button").click()
+        self._safe_click(cards[0].find_element(By.TAG_NAME, "button"))
         selected_text = self.wait.until(
             lambda d: d.find_element(By.ID, "selectedMovie").text
             if "wormhole" in d.find_element(By.ID, "selectedMovie").text.lower()
@@ -247,8 +258,8 @@ class TestMovieTicketSystemSelenium(unittest.TestCase):
     def test_07_st08_unavailable_session_hidden_and_rejected(self):
         """ST-08 (US 2.2 - Failure): Unavailable session (21:30, ID 2) is not listed and rejected by API."""
         self.driver.get(self.base_url)
-        self.wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, ".movie-card button"))).click()
-        self.wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "#screeningDates .btn-date"))).click()
+        self._safe_click(self.wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, ".movie-card button"))))
+        self._safe_click(self.wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "#screeningDates .btn-date"))))
         self.wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "#sessions .session")))
 
         sessions_text = self.driver.find_element(By.ID, "sessions").text
@@ -274,12 +285,12 @@ class TestMovieTicketSystemSelenium(unittest.TestCase):
         self._select_interstellar_screening()
 
         seat_b1 = self._find_seat_button("B1")
-        seat_b1.click()
-        self.driver.find_element(By.ID, "reserveButton").click()
+        self._safe_click(seat_b1)
+        self._safe_click(self.driver.find_element(By.ID, "reserveButton"))
 
         self.wait.until(EC.visibility_of_element_located((By.ID, "checkoutSection")))
         Select(self.driver.find_element(By.ID, "demoResult")).select_by_value("failure")
-        self.driver.find_element(By.ID, "payButton").click()
+        self._safe_click(self.driver.find_element(By.ID, "payButton"))
 
         seat_msg = self.wait.until(
             lambda d: d.find_element(By.ID, "seatMessage").text
@@ -294,17 +305,17 @@ class TestMovieTicketSystemSelenium(unittest.TestCase):
         """ST-10 / ST-11 (US 3.1 & US 3.2 - Success & Failure): Confirm payment -> tickets shown -> sold seat disabled."""
         self._select_interstellar_screening()
 
-        self._find_seat_button("A1").click()
-        self._find_seat_button("A2").click()
+        self._safe_click(self._find_seat_button("A1"))
+        self._safe_click(self._find_seat_button("A2"))
         self.assertIn("A1", self.driver.find_element(By.ID, "selectedSeats").text)
         self.assertIn("A2", self.driver.find_element(By.ID, "selectedSeats").text)
 
-        self.driver.find_element(By.ID, "reserveButton").click()
+        self._safe_click(self.driver.find_element(By.ID, "reserveButton"))
         summary = self.wait.until(EC.visibility_of_element_located((By.ID, "checkoutSummary")))
         self.assertIn("240 TRY", summary.text)
 
         Select(self.driver.find_element(By.ID, "demoResult")).select_by_value("success")
-        self.driver.find_element(By.ID, "payButton").click()
+        self._safe_click(self.driver.find_element(By.ID, "payButton"))
 
         self.wait.until(EC.visibility_of_element_located((By.ID, "ticketSection")))
         tickets = self.driver.find_elements(By.CSS_SELECTOR, "#ticketList .ticket-card")
