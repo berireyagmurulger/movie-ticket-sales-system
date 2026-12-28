@@ -190,9 +190,9 @@ python -m unittest test_authentication.py test_movie_catalog.py test_persistence
 
 | Defect ID | Description | Severity | Steps to Reproduce | Status | Fix Commit |
 | :--- | :--- | :---: | :--- | :---: | :--- |
-| **DEF-01** | Registered customer accounts were stored only in memory (`dict`), causing all users to be lost after restarting the Uvicorn server. | High | 1. Register a user at `/register.html`. 2. Restart `uvicorn api:app`. 3. Attempt to log in with the registered email and password → `401 Invalid email or password`. | Fixed | `[PASTE COMMIT HASH AFTER PUSH]` |
-| **DEF-02** | `AuthenticationService.register()` accepted malformed emails (e.g., `"@"`, `"user@"`) and passwords shorter than 6 characters. | Medium | 1. Call `POST /auth/register` with `email: "a@"` and `password: "1"`. 2. Registration succeeded instead of returning HTTP `400`. | Fixed | `[PASTE COMMIT HASH AFTER PUSH]` |
-| **DEF-03** | Signed-in users had no **Sign Out** button in the navigation bar, preventing account switching without manually clearing `sessionStorage`. | Low | 1. Log in at `/login.html`. 2. Return to `/`. 3. Sign In and Join Now links are hidden with no Sign Out action available. | Fixed | `[PASTE COMMIT HASH AFTER PUSH]` |
+| **DEF-01** | Registered customer accounts were stored only in memory (`dict`), causing all users to be lost after restarting the Uvicorn server. | High | 1. Register a user at `/register.html`. 2. Restart `uvicorn api:app`. 3. Attempt to log in with the registered email and password → `401 Invalid email or password`. | Fixed | `dcc0b23` |
+| **DEF-02** | `AuthenticationService.register()` accepted malformed emails (e.g., `"@"`, `"user@"`) and passwords shorter than 6 characters. | Medium | 1. Call `POST /auth/register` with `email: "a@"` and `password: "1"`. 2. Registration succeeded instead of returning HTTP `400`. | Fixed | `dcc0b23` |
+| **DEF-03** | Signed-in users had no **Sign Out** button in the navigation bar, preventing account switching without manually clearing `sessionStorage`. | Low | 1. Log in at `/login.html`. 2. Return to `/`. 3. Sign In and Join Now links are hidden with no Sign Out action available. | Fixed | `dcc0b23` |
 
 ---
 

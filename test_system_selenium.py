@@ -77,26 +77,35 @@ class TestMovieTicketSystemSelenium(unittest.TestCase):
             ],
             cwd=str(Path(__file__).parent),
             env=env,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
         )
 
-        deadline = time.time() + 10
+        deadline = time.time() + 25
         started = False
         while time.time() < deadline:
+            if cls.server.poll() is not None:
+                output = cls.server.stdout.read() if cls.server.stdout else ""
+                cls.tearDownClass()
+                raise RuntimeError(f"Local FastAPI server exited early:\n{output}")
             try:
                 with urlopen(f"{cls.base_url}/movies", timeout=1) as resp:
                     if resp.status == 200:
                         started = True
                         break
             except Exception:
-                time.sleep(0.2)
+                time.sleep(0.25)
 
         if not started:
             cls.tearDownClass()
-            raise RuntimeError("Local FastAPI server did not start in time.")
+            raise RuntimeError("Local FastAPI server did not start within 25 seconds.")
 
-        cls.driver = _create_driver()
+        try:
+            cls.driver = _create_driver()
+        except Exception:
+            cls.tearDownClass()
+            raise
         cls.wait = WebDriverWait(cls.driver, 10)
 
     @classmethod
@@ -110,7 +119,10 @@ class TestMovieTicketSystemSelenium(unittest.TestCase):
             except subprocess.TimeoutExpired:
                 cls.server.kill()
         if hasattr(cls, "temp_dir"):
-            cls.temp_dir.cleanup()
+            try:
+                cls.temp_dir.cleanup()
+            except OSError:
+                pass
 
     def _select_interstellar_screening(self):
         self.driver.get(self.base_url)
