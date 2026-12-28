@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEMA | Discover Movies</title>
+    <link rel="stylesheet" href="/css/style.css?v=3">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="brand" href="/">CINEMA<span>.</span></a>
+
+    <nav>
+        <a href="#movies">Movies</a>
+        <a href="#booking">Showtimes</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a class="login-link" href="/login.html" id="loginLink">
+            Sign In
+        </a>
+        <a class="btn btn-gold" href="/register.html" id="registerLink">
+            Join Now
+        </a>
+        <span id="welcomeUser" class="welcome-user"></span>
+        <button type="button" id="logoutButton" class="login-link" style="display: none; background: transparent; border: none; cursor: pointer;">
+            Sign Out
+        </button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">YOUR CINEMA EXPERIENCE</p>
+        <h1>Stories worth<br><span>watching.</span></h1>
+        <p class="hero-description">
+            Discover great movies. Find your perfect showtime.
+            Make every movie moment unforgettable.
+        </p>
+        <a href="#movies" class="btn btn-gold">Explore Movies</a>
+    </div>
+
+    <div class="hero-decoration">
+        <span>THE</span>
+        <strong>BIG<br>SCREEN</strong>
+        <span>EXPERIENCE</span>
+    </div>
+</section>
+
+<main class="page-container">
+
+    <section id="movies" class="section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">FIND YOUR NEXT FAVORITE</p>
+                <h2>Now <span>Showing</span></h2>
+            </div>
+            <span class="section-note">OUR MOVIE COLLECTION</span>
+        </div>
+
+        <div class="movie-grid" id="movieList">
+            <p>Loading movies...</p>
+        </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">PLAN YOUR VISIT</p>
+                <h2>Book Your <span>Experience</span></h2>
+            </div>
+        </div>
+
+        <div class="booking-panel">
+
+            <div id="selectedMovie">
+                <p class="muted">Choose a movie above to begin.</p>
+            </div>
+
+            <div class="booking-controls">
+                <h3>Available Days</h3>
+                <div id="screeningDates" class="date-grid">
+                    <p class="muted">Select a movie first.</p>
+                </div>
+            </div>
+
+            <div id="sessions" class="session-grid"></div>
+
+            <p id="message" class="status-message" role="status"></p>
+
+            <!-- US 3.1: Seat Selection -->
+
+            <section id="seatSection" hidden>
+                <h3>Select Your Seats</h3>
+                <p class="muted">
+                    Choose one or more available seats.
+                </p>
+
+                <div class="cinema-screen">SCREEN</div>
+
+                <div id="seatMap" class="seat-map"></div>
+
+                <p id="selectedSeats">No seats selected.</p>
+
+                <button
+                    type="button"
+                    id="reserveButton"
+                    class="btn btn-gold"
+                    disabled>
+                    Continue to Checkout
+                </button>
+
+                <p id="seatMessage"
+                   class="status-message"
+                   role="status"></p>
+            </section>
+
+            <!-- US 3.2: Payment -->
+
+            <section id="checkoutSection" hidden>
+                <h3>Demo Payment</h3>
+
+                <p id="checkoutSummary"></p>
+
+                <label for="demoResult">Payment Result</label>
+
+                <select id="demoResult">
+                    <option value="success">Successful Payment</option>
+                    <option value="failure">Failed Payment</option>
+                </select>
+
+                <div class="checkout-actions">
+                    <button type="button"
+                            id="payButton"
+                            class="btn btn-gold">
+                        Confirm Demo Payment
+                    </button>
+
+                    <button type="button"
+                            id="cancelButton"
+                            class="btn btn-secondary">
+                        Cancel
+                    </button>
+                </div>
+
+                <p id="paymentMessage"
+                   class="status-message"
+                   role="status"></p>
+            </section>
+
+            <!-- US 3.2: Digital Tickets -->
+
+            <section id="ticketSection" hidden>
+                <h3>Digital Tickets</h3>
+                <div id="ticketList"></div>
+            </section>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <a class="brand" href="/">CINEMA<span>.</span></a>
+    <p>Movie Ticket Sales System</p>
+    <p class="muted">Discover. Select. Enjoy.</p>
+</footer>
+
+<script src="/js/main.js?v=3"></script>
+<script src="/js/checkout.js?v=4"></script>
+
+</body>
+</html>
